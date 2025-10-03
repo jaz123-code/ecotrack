@@ -64,4 +64,4 @@ Before you begin, ensure you have the following installed:
     PORT=5000
     MONGO_URI=your_mongodb_connection_string
     JWT_SECRET=your_jwt_secret_key
-    
+    # ecotrack
