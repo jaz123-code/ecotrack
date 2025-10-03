@@ -1,0 +1,180 @@
+# app/templates/advanced_dashboard.html
+{% extends "base.html" %}
+
+{% block title %}Advanced Dashboard - EcoTrack{% endblock %}
+
+{% block extra_css %}
+<style>
+.real-time-widget {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.community-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.challenge-card {
+    background: white;
+    border: 2px solid #2ecc71;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 10px 0;
+}
+
+.leaderboard {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.leaderboard-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    border-bottom: 1px solid #ecf0f1;
+}
+
+.rank-1 { background: #fff3cd; }
+.rank-2 { background: #f8f9fa; }
+.rank-3 { background: #f5f5f5; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="welcome-section">
+        <h1>Advanced Dashboard 🌟</h1>
+        <p>Real-time insights and community features</p>
+    </div>
+
+    <!-- Real-time Carbon Intensity -->
+    <div class="real-time-widget" id="carbon-intensity-widget">
+        <h3>🌍 Real-Time Carbon Intensity</h3>
+        <div id="intensity-data">Loading...</div>
+    </div>
+
+    <!-- Community Stats -->
+    <div class="content-card">
+        <h3>👥 Community Impact</h3>
+        <div class="community-stats" id="community-stats">
+            <!-- Filled by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Leaderboard -->
+    <div class="content-card">
+        <h3>🏆 Sustainability Leaderboard</h3>
+        <div class="leaderboard" id="leaderboard">
+            <!-- Filled by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Behavioral Insights -->
+    <div class="content-card">
+        <h3>🔍 Your Behavioral Patterns</h3>
+        <div id="behavioral-insights">
+            <!-- Filled by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Active Challenges -->
+    <div class="content-card">
+        <h3>🎯 Community Challenges</h3>
+        <div id="active-challenges">
+            <!-- Filled by JavaScript -->
+        </div>
+        <button onclick="joinChallenge('low_transportation')" class="btn btn-primary">
+            Join Weekly Challenge
+        </button>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Real-time data updates
+async function updateRealTimeData() {
+    try {
+        // Carbon intensity
+        const intensityResponse = await fetch('/api/carbon-intensity/current');
+        const intensityData = await intensityResponse.json();
+        
+        if (intensityData.status === 'success') {
+            document.getElementById('intensity-data').innerHTML = `
+                <p>Current Intensity: <strong>${intensityData.data.carbon_intensity} gCO2/kWh</strong></p>
+                <p>${intensityData.data.recommendation}</p>
+            `;
+        }
+
+        // Community stats
+        const communityResponse = await fetch('/api/community/stats');
+        const communityData = await communityResponse.json();
+        
+        if (communityData.status === 'success') {
+            document.getElementById('community-stats').innerHTML = `
+                <div class="stat-card">
+                    <div>Total Users</div>
+                    <div class="stat-number">${communityData.data.total_users}</div>
+                </div>
+                <div class="stat-card">
+                    <div>Emissions Saved</div>
+                    <div class="stat-number">${communityData.data.total_emissions_saved.toFixed(0)} kg</div>
+                </div>
+            `;
+        }
+
+        // Leaderboard
+        const leaderboardResponse = await fetch('/api/community/leaderboard');
+        const leaderboardData = await leaderboardResponse.json();
+        
+        if (leaderboardData.status === 'success') {
+            let leaderboardHTML = '';
+            leaderboardData.data.forEach((user, index) => {
+                leaderboardHTML += `
+                    <div class="leaderboard-item rank-${index + 1}">
+                        <span>${index + 1}. ${user.user}</span>
+                        <span>Score: ${user.score}</span>
+                    </div>
+                `;
+            });
+            document.getElementById('leaderboard').innerHTML = leaderboardHTML;
+        }
+
+    } catch (error) {
+        console.error('Error updating real-time data:', error);
+    }
+}
+
+// Update every 2 minutes
+setInterval(updateRealTimeData, 120000);
+updateRealTimeData(); // Initial load
+
+// Join challenge function
+async function joinChallenge(challengeType) {
+    try {
+        const response = await fetch('/api/challenges/join', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                challenge_type: challengeType
+            })
+        });
+        
+        const result = await response.json();
+        if (result.status === 'success') {
+            alert('Challenge joined successfully! 🎉');
+        }
+    } catch (error) {
+        alert('Error joining challenge');
+    }
+}
+</script>
+{% endblock %}

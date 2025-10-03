@@ -1,0 +1,30 @@
+# Core Flask
+flask==2.3.3
+flask-sqlalchemy==3.0.5
+flask-login==0.6.3
+flask-wtf==1.2.1  # Updated version
+werkzeug==2.3.7
+
+# Database
+sqlalchemy==2.0.23
+
+# Data Science
+pandas==2.0.3
+numpy==1.24.3
+
+# Visualization
+plotly==5.17.0
+
+# Security & Utilities
+bcrypt==4.0.1
+requests==2.31.0
+
+# AI/ML
+torch==2.0.1
+torchvision==0.15.2
+scikit-learn==1.3.0
+tensorflow==2.13.0
+
+# Cryptography
+cryptography==41.0.4
+pycryptodome==3.18.0

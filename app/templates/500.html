@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Server Error - EcoTrack{% endblock %}
+
+{% block content %}
+<div style="text-align: center; padding: 100px 20px;">
+    <div style="font-size: 6em; margin-bottom: 20px;">⚠️</div>
+    <h1 style="font-size: 3em; margin-bottom: 20px; color: #2c3e50;">Server Error</h1>
+    <p style="font-size: 1.2em; margin-bottom: 30px; color: #7f8c8d;">
+        Something went wrong on our end. We're working to fix it.
+    </p>
+    <a href="{{ url_for('index') }}" class="btn btn-primary">Return to Homepage</a>
+</div>
+{% endblock %}

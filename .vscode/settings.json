@@ -1,0 +1,6 @@
+{
+    "python.defaultInterpreterPath": "./venv/bin/python",
+    "python.terminal.activateEnvironment": true,
+    "python.analysis.extraPaths": ["./app", "./app/models", "./app/services"],
+    "python.analysis.typeCheckingMode": "basic"
+}

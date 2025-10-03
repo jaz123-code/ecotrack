@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Scan Receipt - EcoTrack{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 50px auto; padding: 40px; background: white; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+    <h2 style="text-align: center; margin-bottom: 30px; color: #2c3e50;">📄 Scan Receipt</h2>
+    
+    <div style="border: 2px dashed #ccc; border-radius: 10px; padding: 40px; text-align: center; margin-bottom: 30px;">
+        <div style="font-size: 3em; margin-bottom: 15px;">📸</div>
+        <p>Drag & drop a receipt image or click to upload</p>
+        <input type="file" id="receiptUpload" accept="image/*" style="display: none;">
+        <button onclick="document.getElementById('receiptUpload').click()" class="btn btn-primary">
+            Choose File
+        </button>
+    </div>
+    
+    <div id="result" style="display: none;"></div>
+    
+    <div style="background: #f8f9fa; padding: 20px; border-radius: 10px;">
+        <h3>How it works:</h3>
+        <ol style="text-align: left; margin-left: 20px;">
+            <li>Take a clear photo of your receipt</li>
+            <li>Upload the image using the button above</li>
+            <li>Our AI will analyze the products</li>
+            <li>Get instant carbon footprint calculation</li>
+        </ol>
+    </div>
+</div>
+
+<script>
+document.getElementById('receiptUpload').addEventListener('change', function(e) {
+    if (e.target.files.length > 0) {
+        const file = e.target.files[0];
+        const resultDiv = document.getElementById('result');
+        resultDiv.innerHTML = '<p>⏳ Analyzing receipt... This may take a moment.</p>';
+        resultDiv.style.display = 'block';
+        
+        // Simple file upload simulation
+        setTimeout(() => {
+            resultDiv.innerHTML = `
+                <div style="background: #d4edda; padding: 20px; border-radius: 10px;">
+                    <h3>✅ Analysis Complete!</h3>
+                    <p>Estimated carbon footprint: <strong>2.5 kg CO2</strong></p>
+                    <p>This is a demo. Real AI analysis coming soon!</p>
+                </div>
+            `;
+        }, 2000);
+    }
+});
+</script>
+{% endblock %}
